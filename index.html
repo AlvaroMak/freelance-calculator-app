@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Impuestos para Freelancers 2026 | España, México, Argentina, Uruguay</title>
+    <meta name="description"
+        content="Calcula cuánto pagas de IRPF, ISR o Monotributo como freelancer y descubre tu tarifa ideal por hora. Gratis, sin registro. España, México, Argentina, Colombia, Chile y Uruguay. Actualizado 2026.">
+    <link rel="canonical" href="https://tudominio.com/">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="¿Cuánto te queda de verdad como freelancer? Calcúlalo gratis">
+    <meta property="og:description"
+        content="Impuestos estimados + tarifa ideal por hora para freelancers en España, México, Argentina, Colombia, Chile y Uruguay.">
+    <meta property="og:image" content="https://tudominio.com/og-image.png">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="robots" content="index, follow">
+
+    <!-- Preconnect for fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Space+Grotesk:wght@300..700&display=swap"
+        rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Calculadora de Impuestos y Tarifa para Freelancers",
+      "description": "Herramienta gratuita para calcular impuestos estimados y tarifa por hora ideal para autónomos y freelancers en España, México, Argentina, Colombia, Chile y Uruguay.",
+      "url": "https://tudominio.com",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "inLanguage": "es"
+    }
+    </script>
+
+    <style>
+        :root {
+            --bg-base: #0D0F14;
+            --surface: #161B27;
+            --border: #252D3D;
+            --accent-primary: #00D4AA;
+            --accent-primary-hover: #00E6B8;
+            --accent-secondary: #F59E0B;
+            --text-main: #F0F4FF;
+            --text-secondary: #8892AA;
+            --danger: #EF4444;
+            --success: #10B981;
+
+            --font-headings: 'Space Grotesk', sans-serif;
+            --font-numbers: 'DM Mono', monospace;
+            --font-body: 'Space Grotesk', sans-serif;
+            /* fallback */
+
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-full: 9999px;
+
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: var(--font-headings);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 0.5em;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            background: linear-gradient(135deg, var(--text-main), var(--accent-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        h2.visual-h2 {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--text-secondary);
+            font-weight: 400;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem auto;
+            padding: 0 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem 4rem 1rem;
+        }
+
+        .number {
+            font-family: var(--font-numbers);
+            letter-spacing: -0.05em;
+            font-weight: 500;
+        }
+
+        /* Forms & Inputs */
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        input[type="number"],
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 12px 16px;
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            color: var(--text-main);
+            font-family: var(--font-numbers);
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+            outline: none;
+        }
+
+        input[type="number"]:focus,
+        select:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.1);
+        }
+
+        /* Hide number input spin buttons */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        input[type="number"] {
+            -moz-appearance: textfield;
+            appearance: textfield;
+        }
+
+        /* Sliders */
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: var(--border);
+            border-radius: var(--radius-full);
+            outline: none;
+            margin: 1rem 0;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            box-shadow: 0 0 10px rgba(0, 212, 170, 0.3);
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px rgba(0, 212, 170, 0.5);
+        }
+
+        /* Checkboxes */
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            transition: var(--transition-smooth);
+        }
+
+        .checkbox-label:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--text-secondary);
+        }
+
+        .checkbox-label input {
+            display: none;
+        }
+
+        .checkbox-custom {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--text-secondary);
+            border-radius: 4px;
+            margin-right: 0.75rem;
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+
+        .checkbox-label input:checked+.checkbox-custom {
+            background-color: var(--accent-primary);
+            border-color: var(--accent-primary);
+        }
+
+        .checkbox-label input:checked+.checkbox-custom::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 1px;
+            width: 5px;
+            height: 10px;
+            border: solid var(--bg-base);
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        /* Cards & Layout */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 992px) {
+            .grid-layout {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .card {
+            background: var(--surface);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-primary), transparent);
+            opacity: 0.5;
+        }
+
+        .country-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .country-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            color: var(--text-main);
+            font-family: var(--font-headings);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .country-btn .flag {
+            font-size: 2rem;
+        }
+
+        .country-btn:hover,
+        .country-btn.active {
+            border-color: var(--accent-primary);
+            background: rgba(0, 212, 170, 0.05);
+            transform: translateY(-2px);
+        }
+
+        /* Results Display */
+        .result-box {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border: 1px dashed var(--border);
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .result-row:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            color: var(--text-secondary);
+        }
+
+        .result-value {
+            font-size: 1.25rem;
+            color: var(--text-main);
+        }
+
+        .result-highlight {
+            font-size: 2.5rem;
+            color: var(--accent-primary);
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(0, 212, 170, 0.3);
+            margin: 1rem 0;
+            text-align: center;
+        }
+
+        .tagy {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--accent-secondary);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 0.5rem;
+        }
+
+        .disclaimer {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: start;
+            gap: 0.5rem;
+        }
+
+        .disclaimer-icon {
+            color: var(--accent-secondary);
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+
+        .button-primary {
+            background: var(--accent-primary);
+            color: var(--bg-base);
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--radius-md);
+            font-family: var(--font-headings);
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            width: 100%;
+            font-size: 1.1rem;
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .button-primary:hover {
+            background: var(--accent-primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 212, 170, 0.2);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-base);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-secondary);
+        }
+
+        /* Tooltip & helpers */
+        .tooltip {
+            position: relative;
+            cursor: help;
+            border-bottom: 1px dotted var(--text-secondary);
+        }
+
+        .tooltip:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 120%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            width: max-content;
+            max-width: 200px;
+            z-index: 10;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            color: var(--text-main);
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .card {
+                border: 1px solid #ccc;
+                box-shadow: none;
+                break-inside: avoid;
+            }
+
+            .result-highlight {
+                color: #000;
+                text-shadow: none;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .currency-input {
+            position: relative;
+        }
+
+        .currency-symbol {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-family: var(--font-numbers);
+        }
+
+        .currency-input input {
+            padding-left: 36px;
+        }
+
+        .summary-banner {
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.1), rgba(22, 27, 39, 0.9));
+            border: 1px solid var(--accent-primary);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            margin-top: 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Calculadora Freelancer</h1>
+        <h2 class="visual-h2">Descubre cuánto pagas de verdad en impuestos y cuánto deberías cobrar por hora. Gratis.
+            Sin registro. Actualizado 2026.</h2>
+
+        <!-- MÓDULO 1: SELECTOR DE PAÍS -->
+        <section class="card fade-in" style="margin-bottom: 2rem;">
+            <h3>1. Elige tu país de residencia fiscal</h3>
+            <div class="country-selector" id="countrySelector">
+                <button class="country-btn active" data-country="ES">
+                    <span class="flag">🇪🇸</span> España
+                </button>
+                <button class="country-btn" data-country="MX">
+                    <span class="flag">🇲🇽</span> México
+                </button>
+                <button class="country-btn" data-country="AR">
+                    <span class="flag">🇦🇷</span> Argentina
+                </button>
+                <button class="country-btn" data-country="CO">
+                    <span class="flag">🇨🇴</span> Colombia
+                </button>
+                <button class="country-btn" data-country="CL">
+                    <span class="flag">🇨🇱</span> Chile
+                </button>
+                <button class="country-btn" data-country="UY">
+                    <span class="flag">🇺🇾</span> Uruguay
+                </button>
+            </div>
+            <div class="input-group">
+                <label for="regimenFiscal">Régimen Fiscal <span class="tooltip"
+                        data-tooltip="Depende de tu país">ℹ️</span></label>
+                <select id="regimenFiscal">
+                    <option value="general">Autónomo / Trabajador por Cuenta Propia</option>
+                </select>
+            </div>
+        </section>
+
+        <div class="grid-layout">
+
+            <!-- MÓDULO 2: IMPUESTOS -->
+            <section class="card fade-in" style="animation-delay: 0.1s;">
+                <h3>2. Estima tus impuestos</h3>
+
+                <div class="input-group">
+                    <div class="flex-between">
+                        <label for="ingresoBrutoMensual">Ingresos Brutos Mensuales</label>
+                        <span class="number" id="ingresoBrutoLabel">3000 €</span>
+                    </div>
+                    <input type="range" id="ingresoBrutoRange" min="0" max="15000" step="100" value="3000">
+                    <div class="currency-input">
+                        <span class="currency-symbol" id="currencySymbol1">€</span>
+                        <input type="number" id="ingresoBrutoMensual" value="3000" step="any">
+                    </div>
+                </div>
+
+                <div class="input-group" id="gastosDeduciblesWrapper">
+                    <label>Gastos Deducibles Mensuales Estimados</label>
+                    <div class="currency-input">
+                        <span class="currency-symbol" id="currencySymbol2">€</span>
+                        <input type="number" id="gastoDeducibleMensual" value="200" step="any">
+                    </div>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-label" title="Internet de casa o plan de celular">
+                            <input type="checkbox" value="50" class="gasto-chk">
+                            <div class="checkbox-custom"></div>
+                            Internet & Móvil
+                        </label>
+                        <label class="checkbox-label" title="Adobe, hosting, ChatGPT, etc.">
+                            <input type="checkbox" value="100" class="gasto-chk">
+                            <div class="checkbox-custom"></div>
+                            SaaS & Software
+                        </label>
+                        <label class="checkbox-label" title="Alquiler de coworking o % de tu casa">
+                            <input type="checkbox" value="200" class="gasto-chk">
+                            <div class="checkbox-custom"></div>
+                            Coworking / Oficina
+                        </label>
+                    </div>
+                </div>
+
+                <div class="result-box">
+                    <div class="result-row">
+                        <span class="result-label">Base Imponible Mensual</span>
+                        <span class="result-value number" id="resBaseImponible">33,600 €</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label" id="lblImpuesto">Impuesto Estimado Mensual</span>
+                        <span class="result-value number" id="resImpuesto" style="color: var(--danger)">- 6,000 €</span>
+                    </div>
+                    <div class="result-row" id="rowSegSocial">
+                        <span class="result-label" id="lblSegSocial">Cuota Seguridad Social Mensual</span>
+                        <span class="result-value number" id="resSegSocial" style="color: var(--danger)">- 3,600
+                            €</span>
+                    </div>
+                    <div class="result-row"
+                        style="border-top: 1px solid var(--border); margin-top: 1rem; padding-top: 1rem;">
+                        <span class="result-label" style="color: var(--text-main); font-weight: bold;">Ingreso Neto
+                            Mensual Estimado</span>
+                    </div>
+                    <div class="result-highlight number" id="resNetoMensual">
+                        2,200 €
+                    </div>
+                    <p style="text-align: center; font-size: 0.9rem; color: var(--text-secondary);">
+                        Carga fiscal total: <strong id="resCargaFiscal"
+                            style="color: var(--accent-secondary)">26%</strong>
+                    </p>
+                </div>
+
+                <div class="disclaimer">
+                    <span class="disclaimer-icon">⚠️</span>
+                    <p id="taxDisclaimer">Los tipos IRPF varían por Comunidad Autónoma. Esta calculadora usa la escala
+                        estatal+autonómica de referencia. Actualizado 2026.</p>
+                </div>
+            </section>
+
+            <!-- MÓDULO 3: TARIFA IDEAL -->
+            <section class="card fade-in" style="animation-delay: 0.2s;">
+                <h3>3. Calcula tu tarifa por hora</h3>
+
+                <div class="input-group">
+                    <div class="flex-between">
+                        <label for="netoObjetivo">Neto Mensual Deseado</label>
+                        <span class="number" id="netoObjetivoLabel">2500 €</span>
+                    </div>
+                    <input type="range" id="netoObjetivoRange" min="500" max="10000" step="100" value="2500">
+                    <div class="currency-input">
+                        <span class="currency-symbol" id="currencySymbol3">€</span>
+                        <input type="number" id="netoObjetivo" value="2500" step="any">
+                    </div>
+                </div>
+
+                <div class="grid-layout" style="gap: 1rem; grid-template-columns: 1fr 1fr; margin-bottom: 1.5rem;">
+                    <div class="input-group" style="margin-bottom: 0;">
+                        <label for="horasSemanales">Horas trabajo/Semana</label>
+                        <input type="number" id="horasSemanales" value="40" min="10" max="80">
+                    </div>
+                    <div class="input-group" style="margin-bottom: 0;">
+                        <label for="semanasVacaciones">Semanas Vacaciones/Año</label>
+                        <input type="number" id="semanasVacaciones" value="4" min="0" max="52">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <div class="flex-between">
+                        <label for="horasNoFacturables">% Horas NO facturables</label>
+                        <span class="number" id="horasNoFacturablesLabel">30%</span>
+                    </div>
+                    <input type="range" id="horasNoFacturables" min="0" max="80" step="5" value="30">
+                    <p style="font-size: 0.8rem; color: var(--text-secondary);">Admin, reuniones, marketing, emails...
+                    </p>
+                </div>
+
+                <div class="result-box" style="text-align: center;">
+                    <span class="result-label">Para ganar <span id="vNetoObj" class="number">2500 €</span> netos,
+                        deberías cobrar:</span>
+
+                    <div class="result-highlight number" id="resTarifaHora" style="font-size: 3rem; margin-bottom: 0;">
+                        35 € / hr
+                    </div>
+
+                    <div
+                        style="display: flex; justify-content: space-around; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.05);">
+                        <div>
+                            <div class="result-label" style="font-size: 0.8rem;">Tarifa por Día (8h)</div>
+                            <div class="result-value number" id="resTarifaDia" style="font-size: 1.1rem;">280 €</div>
+                        </div>
+                        <div>
+                            <div class="result-label" style="font-size: 0.8rem;">Proyecto (40h)</div>
+                            <div class="result-value number" id="resTarifaProyecto" style="font-size: 1.1rem;">1400 €
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- MÓDULO 4: RESUMEN Y GRÁFICO -->
+        <section class="summary-banner fade-in no-print" style="animation-delay: 0.3s;">
+            <div style="max-width: 800px; margin: 0 auto; width: 100%;">
+                <h2>Desglose de Ingresos</h2>
+                <div class="chart-container">
+                    <canvas id="incomeChart"></canvas>
+                </div>
+
+                <button class="button-primary" id="btnCopiar">
+                    📋 Copiar Resumen al Portapapeles
+                </button>
+            </div>
+        </section>
+
+        <footer>
+            <p>Hecho para la comunidad hispanohablante de freelancers.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.8rem;">Última verificación de datos fiscales: <strong>Enero-Marzo
+                    2026</strong>. Datos actualizados para España (IRPF/MEI), México (ISR), Argentina (Monotributo Mar
+                '26), Colombia (UVT $52,374), Chile (UTM) y Uruguay (BPC $6,864).</p>
+        </footer>
+    </div>
+
+    <!-- MAIN LOGIC -->
+    <script>
+        // === TAX DATA CONFIGURATION (Verified 2026) ===
+        const TAX_DATA = {
+            'ES': {
+                currency: '€',
+                name: 'España',
+                maxIngreso: 50000,
+                stepIngreso: 500,
+                disclaimer: 'Los tipos IRPF varían por Comunidad Autónoma. Esta calculadora usa la escala estatal+autonómica de referencia. Cuota autónomos 2026 incluye subida del MEI al 0.9%.',
+                labels: { impuesto: 'IRPF Estimado', ss: 'Cuota de Autónomos' },
+                tramosIRPF: [
+                    { desde: 0, hasta: 12450, tipo: 0.19 },
+                    { desde: 12450, hasta: 20200, tipo: 0.24 },
+                    { desde: 20200, hasta: 35200, tipo: 0.30 },
+                    { desde: 35200, hasta: 60000, tipo: 0.37 },
+                    { desde: 60000, hasta: 300000, tipo: 0.45 },
+                    { desde: 300000, hasta: Infinity, tipo: 0.47 }
+                ],
+                minimoPersonal: 5550,
+                // Aproximación de cuota según base (31.3% con MEI 0.9% en 2026)
+                tramosAutonomos: [
+                    { rendimientoHasta: 670, cuota: 215 },
+                    { rendimientoHasta: 900, cuota: 245 },
+                    { rendimientoHasta: 1166, cuota: 285 },
+                    { rendimientoHasta: 1300, cuota: 305 },
+                    { rendimientoHasta: 1500, cuota: 330 },
+                    { rendimientoHasta: 1700, cuota: 370 },
+                    { rendimientoHasta: 1850, cuota: 410 },
+                    { rendimientoHasta: 2030, cuota: 440 },
+                    { rendimientoHasta: 2330, cuota: 485 },
+                    { rendimientoHasta: 2760, cuota: 525 },
+                    { rendimientoHasta: 3190, cuota: 555 },
+                    { rendimientoHasta: 3620, cuota: 580 },
+                    { rendimientoHasta: 4050, cuota: 585 },
+                    { rendimientoHasta: Infinity, cuota: 610 }
+                ]
+            },
+            'MX': {
+                currency: '$',
+                name: 'México',
+                maxIngreso: 1000000,
+                stepIngreso: 5000,
+                disclaimer: 'Régimen de actividades profesionales. Si tus ingresos son < $3.5M anuales, investiga sobre el RESICO (tasas del 1% al 2.5%, lo cual reduciría enormemente tus impuestos).',
+                labels: { impuesto: 'ISR Estimado', ss: 'Seguridad Social / IMSS (Opcional)' },
+                tramosISR_mensual: [
+                    { limInf: 0.01, limSup: 194.46, cuotaFija: 0.00, tasa: 0.0192 },
+                    { limInf: 194.47, limSup: 1650.67, cuotaFija: 3.71, tasa: 0.0640 },
+                    { limInf: 1650.68, limSup: 2900.87, cuotaFija: 96.95, tasa: 0.1088 },
+                    { limInf: 2900.88, limSup: 3372.11, cuotaFija: 232.96, tasa: 0.1600 },
+                    { limInf: 3372.12, limSup: 4037.32, cuotaFija: 308.35, tasa: 0.1792 },
+                    { limInf: 4037.33, limSup: 8142.75, cuotaFija: 427.56, tasa: 0.2136 },
+                    { limInf: 8142.76, limSup: 12834.08, cuotaFija: 1304.45, tasa: 0.2352 },
+                    { limInf: 12834.09, limSup: 24502.45, cuotaFija: 2407.86, tasa: 0.3000 },
+                    { limInf: 24502.46, limSup: 32669.91, cuotaFija: 5908.35, tasa: 0.3200 },
+                    { limInf: 32669.92, limSup: 98009.66, cuotaFija: 8521.94, tasa: 0.3400 },
+                    { limInf: 98009.67, limSup: Infinity, cuotaFija: 30737.49, tasa: 0.3500 }
+                ]
+            },
+            'AR': {
+                currency: '$',
+                name: 'Argentina',
+                maxIngreso: 15000000,
+                stepIngreso: 25000,
+                disclaimer: 'Escalas de Monotributo actualizadas a Marzo 2026. Los valores pueden cambiar semestralmente. Si superas Cat. K pasarás al Régimen General.',
+                labels: { impuesto: 'Monotributo Integrado', ss: 'Obra Social + Jubilación (Monotributo)' },
+                monotributo: [
+                    // Valores marzo 2026 proporcionados por ARCA
+                    { cat: 'A', facturacionMaxAnual: 10277988, cuotaTotal: 42386 },
+                    { cat: 'B', facturacionMaxAnual: 15058447, cuotaTotal: 48250 },
+                    { cat: 'C', facturacionMaxAnual: 21113696, cuotaTotal: 56501 }, // Servicios
+                    { cat: 'D', facturacionMaxAnual: 26212853, cuotaTotal: 72414 },
+                    { cat: 'E', facturacionMaxAnual: 30833964, cuotaTotal: 102537 },
+                    { cat: 'F', facturacionMaxAnual: 38642048, cuotaTotal: 129045 },
+                    { cat: 'G', facturacionMaxAnual: 46211109, cuotaTotal: 197108 },
+                    { cat: 'H', facturacionMaxAnual: 70113407, cuotaTotal: 447346 },
+                    { cat: 'I', facturacionMaxAnual: 78479211, cuotaTotal: 824802 },
+                    { cat: 'J', facturacionMaxAnual: 89872640, cuotaTotal: 999007 },
+                    { cat: 'K', facturacionMaxAnual: 108357084, cuotaTotal: 1381687 }
+                ]
+            },
+            'CO': {
+                currency: '$',
+                name: 'Colombia',
+                maxIngreso: 80000000,
+                stepIngreso: 500000,
+                disclaimer: 'Cálculo aproxima Retención en fuente (10%) y Seguridad Social independiente (Salud 12.5%, Pensión 16% sobre 40% ingresos). UVT 2026: $52,374 COP.',
+                labels: { impuesto: 'Retención (Anticipo Renta)', ss: 'Seguridad Social (Salud + Pensión)' },
+                uvt: 52374,
+                retencion: 0.10,
+                ssFactor: 0.40,
+                ssTasa: 0.285 // 12.5% + 16%
+            },
+            'CL': {
+                currency: '$',
+                name: 'Chile',
+                maxIngreso: 20000000,
+                stepIngreso: 100000,
+                disclaimer: 'Calculado con UTM 2026 ($69,889) y retención boletas honorarios 14.5%. En Operación Renta de abril se ajusta el IGC final.',
+                labels: { impuesto: 'Retención Boletas (14.5%)', ss: 'Cotizaciones (AFP + Salud estimada)' },
+                retencion: 0.145,
+                cotizacion: 0.177, // ~10.7% AFP + 7% Fonasa
+                utm: 69889
+            },
+            'UY': {
+                currency: '$',
+                name: 'Uruguay',
+                maxIngreso: 1000000,
+                stepIngreso: 5000,
+                disclaimer: 'Valores BPC 2026 ($6,864). Aplica deducción ficta 30%. El IVA facturado no se descuenta aquí (es neutro).',
+                labels: { impuesto: 'IRPF Independiente', ss: 'Aportes BPS (Jub. + FONASA + FRL)' },
+                bpc: 6864,
+                ficto: 0.30,
+                tramosIRPF: [
+                    { limit: 7, tipo: 0.00 },
+                    { limit: 10, tipo: 0.10 },
+                    { limit: 15, tipo: 0.15 },
+                    { limit: 30, tipo: 0.24 },
+                    { limit: 50, tipo: 0.25 },
+                    { limit: 75, tipo: 0.27 },
+                    { limit: 115, tipo: 0.31 },
+                    { limit: Infinity, tipo: 0.36 }
+                ],
+                bps: {
+                    jubilacion: 0.15,
+                    frl: 0.001,
+                    fonasaPromedio: 0.045 // Banda baja simplificada con hijos/conyuge o media
+                }
+            }
+        };
+
+        // === STATE & ELEMENTS ===
+        let currentCountry = 'ES';
+        let chartInstance = null;
+
+        const elements = {
+            countryBtns: document.querySelectorAll('.country-btn'),
+            regimenSelect: document.getElementById('regimenFiscal'),
+            ingresoBrutoInp: document.getElementById('ingresoBrutoMensual'),
+            ingresoBrutoRange: document.getElementById('ingresoBrutoRange'),
+            ingresoLabel: document.getElementById('ingresoBrutoLabel'),
+            gastoInp: document.getElementById('gastoDeducibleMensual'),
+            gastosChks: document.querySelectorAll('.gasto-chk'),
+            resBase: document.getElementById('resBaseImponible'),
+            resImpuesto: document.getElementById('resImpuesto'),
+            resSegSoc: document.getElementById('resSegSocial'),
+            resNeto: document.getElementById('resNetoMensual'),
+            resCarga: document.getElementById('resCargaFiscal'),
+            lblImpuesto: document.getElementById('lblImpuesto'),
+            lblSegSocial: document.getElementById('lblSegSocial'),
+            disclaimerMsg: document.getElementById('taxDisclaimer'),
+
+            // Tarifa Ideal elements
+            netoObjInp: document.getElementById('netoObjetivo'),
+            netoObjRange: document.getElementById('netoObjetivoRange'),
+            netoObjLabel: document.getElementById('netoObjetivoLabel'),
+            horasSemInp: document.getElementById('horasSemanales'),
+            vacacionesInp: document.getElementById('semanasVacaciones'),
+            noFacturablesRange: document.getElementById('horasNoFacturables'),
+            noFacturablesLabel: document.getElementById('horasNoFacturablesLabel'),
+            vNetoObj: document.getElementById('vNetoObj'),
+            resTarifaHora: document.getElementById('resTarifaHora'),
+            resTarifaDia: document.getElementById('resTarifaDia'),
+            resTarifaPrj: document.getElementById('resTarifaProyecto'),
+
+            symbols: [document.getElementById('currencySymbol1'), document.getElementById('currencySymbol2'), document.getElementById('currencySymbol3')]
+        };
+
+        // === CORE LOGIC ===
+
+        function formatCurr(val, currency = TAX_DATA[currentCountry].currency) {
+            return new Intl.NumberFormat('es-ES', {
+                style: 'currency',
+                currency: currency === '€' ? 'EUR' : 'USD',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: currency === '€' ? 0 : 2
+            }).format(val).replace('US$', currency).replace('EUR', '€');
+        }
+
+        function calculateTaxes() {
+            const data = TAX_DATA[currentCountry];
+            const ingresoMensual = parseFloat(elements.ingresoBrutoInp.value) || 0;
+            const gastosExtras = Array.from(elements.gastosChks).reduce((acc, chk) => acc + (chk.checked ? parseFloat(chk.value) : 0), 0);
+            const gastoMensualTotal = (parseFloat(elements.gastoInp.value) || 0) + gastosExtras;
+
+            const ingresoAnual = ingresoMensual * 12;
+            const gastoAnual = gastoMensualTotal * 12;
+            let beneficioAnual = Math.max(0, ingresoAnual - gastoAnual);
+            let beneficioMensual = Math.max(0, ingresoMensual - gastoMensualTotal);
+
+            let impuestoAnual = 0;
+            let ssAnual = 0;
+
+            if (currentCountry === 'ES') {
+                // España SegSocial (aprox rendimiento neto previo)
+                let rendimientoMensual = beneficioMensual * 0.93; // -7% justificacion
+                let cuotaSSMensual = 215; // default minima
+
+                // Solo cobrar si el usuario ha introducido ganancias 
+                // para no asustar con valores cuando el slider está a 0
+                if (ingresoMensual > 0) {
+                    for (const tramo of data.tramosAutonomos) {
+                        if (rendimientoMensual <= tramo.rendimientoHasta) {
+                            cuotaSSMensual = tramo.cuota;
+                            break;
+                        }
+                    }
+                    ssAnual = cuotaSSMensual * 12;
+
+                    // España IRPF
+                    let baseImponibleIRPF = beneficioAnual - data.minimoPersonal;
+                    if (baseImponibleIRPF > 0) {
+                        let calcBase = baseImponibleIRPF;
+                        for (const tramo of data.tramosIRPF) {
+                            let baseTramo = tramo.hasta - tramo.desde;
+                            let montoTramo = Math.min(calcBase, baseTramo);
+                            if (montoTramo > 0) {
+                                impuestoAnual += montoTramo * tramo.tipo;
+                                calcBase -= montoTramo;
+                            } else break;
+                        }
+                    }
+                } else {
+                    ssAnual = 0;
+                    impuestoAnual = 0;
+                }
+            }
+            else if (currentCountry === 'MX') {
+                // México ISR Mensual
+                let impuestoMensual = 0;
+                for (let tramo of data.tramosISR_mensual) {
+                    if (beneficioMensual > tramo.limInf && beneficioMensual <= tramo.limSup) {
+                        impuestoMensual = tramo.cuotaFija + ((beneficioMensual - tramo.limInf) * tramo.tasa);
+                        break;
+                    }
+                }
+                impuestoAnual = impuestoMensual * 12;
+                ssAnual = 0; // IMSS voluntario
+            }
+            else if (currentCountry === 'AR') {
+                // Argentina Monotributo
+                if (ingresoMensual > 0) {
+                    let cuotaMensual = data.monotributo[data.monotributo.length - 1].cuotaTotal;
+                    for (let t of data.monotributo) {
+                        if (ingresoAnual <= t.facturacionMaxAnual) {
+                            cuotaMensual = t.cuotaTotal;
+                            break;
+                        }
+                    }
+                    impuestoAnual = (cuotaMensual * 12) * 0.5; // Split visual para el resumen
+                    ssAnual = (cuotaMensual * 12) * 0.5;
+                } else {
+                    impuestoAnual = 0;
+                    ssAnual = 0;
+                }
+            }
+            else if (currentCountry === 'CO') {
+                // Colombia
+                impuestoAnual = ingresoAnual * data.retencion;
+                let IBC = beneficioMensual * data.ssFactor;
+                // IBC minimo 1 salario minimo (aprox 1.3M COP, pero simplificamos)
+                ssAnual = (IBC * data.ssTasa) * 12;
+            }
+            else if (currentCountry === 'CL') {
+                // Chile
+                impuestoAnual = ingresoAnual * data.retencion;
+                ssAnual = ingresoAnual * data.cotizacion;
+            }
+            else if (currentCountry === 'UY') {
+                // Uruguay
+                let baseBPS_Mensual = ingresoMensual * (1 - data.ficto);
+                let ssMensual = baseBPS_Mensual * (data.bps.jubilacion + data.bps.frl + data.bps.fonasaPromedio);
+                ssAnual = ssMensual * 12;
+
+                let impuestoMensual = 0;
+                let remBaseIRPF = baseBPS_Mensual;
+                let prevLimit = 0;
+                for (let t of data.tramosIRPF) {
+                    let bpcHasta = t.limit * data.bpc;
+                    let montoTramo = Math.min(remBaseIRPF, bpcHasta - prevLimit);
+                    if (montoTramo > 0) {
+                        impuestoMensual += montoTramo * t.tipo;
+                        remBaseIRPF -= montoTramo;
+                    }
+                    prevLimit = bpcHasta;
+                    if (remBaseIRPF <= 0) break;
+                }
+
+                // Deducciones a IRPF (Simplificado 10% credito de las retenciones)
+                let credito = ssMensual * 0.10;
+                impuestoMensual = Math.max(0, impuestoMensual - credito);
+                impuestoAnual = impuestoMensual * 12;
+            }
+
+            // Results Update
+            const netoAnual = ingresoAnual - gastoAnual - impuestoAnual - ssAnual;
+            const netoMensual = netoAnual / 12;
+            const impuestoMensualResult = impuestoAnual / 12;
+            const ssMensualResult = ssAnual / 12;
+            const cargaPorcentaje = ingresoAnual > 0 ? ((impuestoAnual + ssAnual) / ingresoAnual * 100).toFixed(1) : 0;
+
+            elements.resBase.textContent = formatCurr(beneficioMensual);
+            elements.resImpuesto.textContent = "- " + formatCurr(impuestoMensualResult);
+            elements.resSegSoc.textContent = "- " + formatCurr(ssMensualResult);
+            elements.resNeto.textContent = formatCurr(netoMensual);
+            elements.resCarga.textContent = `${cargaPorcentaje}%`;
+
+            updateChart(netoMensual, impuestoMensualResult, ssMensualResult, gastoMensualTotal);
+            calculateRate();
+        }
+
+        function calculateRate() {
+            const netoObj = parseFloat(elements.netoObjInp.value) || 0;
+            const horasSem = parseFloat(elements.horasSemInp.value) || 40;
+            const vacaSemanas = parseFloat(elements.vacacionesInp.value) || 4;
+            const noFact = parseFloat(elements.noFacturablesRange.value) / 100;
+
+            // Reversa para overhead estimado (Carga de la pestaña 1)
+            // Ya no lo vinculamos al gasto dinámico del módulo 2 para evitar confusión.
+            // Usamos un factor de carga fiscal promedio según país para la meta, o un default
+            // o lo calculamos DENTRO de esta función asumiendo el neto como base.
+            // Para simplificar y desvincular como pide el usuario:
+            // Vamos a calcular la tarifa en bruto usando un % estático orientativo según país 
+            // o simplemente calcular tarifa neta y luego bruta.
+            // Como el usuario pide desvincular, usaremos una estimación rápida del 20% promedio
+            // general de impuestos+gastos fijos básicos, o permitir que lo calcule sobre neto.
+
+            const factorEstimadoImpuestos = 0.20; // 20% overhead por defecto
+            const brutoMensualNecesario = netoObj / (1 - factorEstimadoImpuestos);
+            const brutoAnualNecesario = brutoMensualNecesario * 12;
+
+            // Horas efectivas
+            const semanasTrabajo = 52 - vacaSemanas;
+            const horasAnuales = horasSem * semanasTrabajo;
+            const horasFacturablesAnuales = horasAnuales * (1 - noFact);
+
+            const tarifaHora = horasFacturablesAnuales > 0 ? brutoAnualNecesario / horasFacturablesAnuales : 0;
+
+            elements.vNetoObj.textContent = formatCurr(netoObj);
+            elements.resTarifaHora.textContent = formatCurr(tarifaHora) + ' / hr';
+            elements.resTarifaDia.textContent = formatCurr(tarifaHora * 8);
+            elements.resTarifaPrj.textContent = formatCurr(tarifaHora * 40);
+        }
+
+        function updateChart(neto, impuestos, ss, gastos) {
+            const ctx = document.getElementById('incomeChart').getContext('2d');
+            const isZero = (neto + impuestos + ss + gastos) === 0;
+
+            const chartData = isZero ? [1] : [neto, impuestos, ss, gastos];
+            const chartLabels = isZero ? ['Ingresa datos para ver desglose'] : ['Ingreso Neto', 'Impuestos', 'Seguridad Social', 'Gastos Deducibles'];
+            const chartColors = isZero ? ['rgba(255, 255, 255, 0.05)'] : ['#10B981', '#EF4444', '#F59E0B', '#3B82F6'];
+
+            if (chartInstance) {
+                chartInstance.data.labels = chartLabels;
+                chartInstance.data.datasets[0].data = chartData;
+                chartInstance.data.datasets[0].backgroundColor = chartColors;
+                chartInstance.data.datasets[0].hoverOffset = isZero ? 0 : 10;
+                if (!chartInstance.options.plugins.tooltip) chartInstance.options.plugins.tooltip = {};
+                chartInstance.options.plugins.tooltip.enabled = !isZero;
+                chartInstance.update();
+            } else {
+                chartInstance = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: chartLabels,
+                        datasets: [{
+                            data: chartData,
+                            backgroundColor: chartColors,
+                            borderWidth: 0,
+                            hoverOffset: isZero ? 0 : 10
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '70%',
+                        plugins: {
+                            legend: {
+                                position: 'right',
+                                labels: { color: '#F0F4FF', font: { family: "'Space Grotesk', sans-serif" } }
+                            },
+                            tooltip: {
+                                enabled: !isZero
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        function changeCountry(code) {
+            currentCountry = code;
+            const data = TAX_DATA[code];
+
+            // UI Updates
+            elements.countryBtns.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.country === code);
+            });
+
+            elements.symbols.forEach(sym => sym.textContent = data.currency);
+            elements.lblImpuesto.textContent = data.labels.impuesto;
+            elements.lblSegSocial.textContent = data.labels.ss;
+            elements.disclaimerMsg.textContent = data.disclaimer;
+
+            // Reset values to 0
+            elements.ingresoBrutoInp.value = 0;
+            elements.ingresoBrutoRange.value = 0;
+            elements.gastoInp.value = 0;
+            elements.gastosChks.forEach(chk => chk.checked = false);
+
+            elements.netoObjInp.value = 0;
+            elements.netoObjRange.value = 0;
+            elements.horasSemInp.value = 40;
+            elements.vacacionesInp.value = 4;
+            elements.noFacturablesRange.value = 30;
+            elements.noFacturablesLabel.textContent = '30%';
+
+            // Actualizar las etiquetas visuales de los labels superiores inmediatamente
+            elements.ingresoLabel.textContent = formatCurr(0, data.currency);
+            elements.netoObjLabel.textContent = formatCurr(0, data.currency);
+
+            // Ajustar rangos razonables dinámicamente según la economía del país
+            elements.ingresoBrutoRange.max = data.maxIngreso;
+            elements.ingresoBrutoRange.step = data.stepIngreso;
+            elements.netoObjRange.max = data.maxIngreso;
+            elements.netoObjRange.step = data.stepIngreso;
+
+            calculateTaxes();
+            saveState();
+        }
+
+        function setupListeners() {
+            elements.countryBtns.forEach(btn => {
+                btn.addEventListener('click', () => changeCountry(btn.dataset.country));
+            });
+
+            // Sync inputs & ranges
+            const sync = (inp, range, lbl, isCurrency = true) => {
+                inp.addEventListener('input', () => {
+                    range.value = inp.value;
+                    lbl.textContent = isCurrency ? formatCurr(inp.value) : inp.value;
+                    calculateTaxes();
+                });
+                range.addEventListener('input', () => {
+                    inp.value = range.value;
+                    lbl.textContent = isCurrency ? formatCurr(range.value) : range.value + (isCurrency ? '' : '%');
+                    calculateTaxes();
+                });
+            };
+
+            sync(elements.ingresoBrutoInp, elements.ingresoBrutoRange, elements.ingresoLabel);
+            sync(elements.netoObjInp, elements.netoObjRange, elements.netoObjLabel);
+
+            elements.noFacturablesRange.addEventListener('input', (e) => {
+                elements.noFacturablesLabel.textContent = e.target.value + '%';
+                calculateRate();
+            });
+
+            // Standard recalculate
+            const triggerCalc = () => { calculateTaxes(); saveState(); };
+            elements.gastoInp.addEventListener('input', triggerCalc);
+            elements.gastosChks.forEach(chk => chk.addEventListener('change', triggerCalc));
+            elements.horasSemInp.addEventListener('input', calculateRate);
+            elements.vacacionesInp.addEventListener('input', calculateRate);
+
+            // Copy to clipboard
+            document.getElementById('btnCopiar').addEventListener('click', () => {
+                const text = `Resultados Freelance (${TAX_DATA[currentCountry].name}):\n` +
+                    `Bruto Mensual: ${elements.ingresoBrutoInp.value} ${TAX_DATA[currentCountry].currency}\n` +
+                    `Neto Estimado: ${elements.resNeto.textContent}\n` +
+                    `Carga Fiscal: ${elements.resCarga.textContent}\n` +
+                    `Tarifa Ideal: ${elements.resTarifaHora.textContent}`;
+                navigator.clipboard.writeText(text).then(() => {
+                    const btn = document.getElementById('btnCopiar');
+                    btn.textContent = "✅ ¡Copiado!";
+                    setTimeout(() => btn.textContent = "📋 Copiar Resumen al Portapapeles", 2000);
+                });
+            });
+        }
+
+        // --- State Management ---
+        function saveState() {
+            const state = {
+                country: currentCountry,
+                ingreso: elements.ingresoBrutoInp.value,
+                gasto: elements.gastoInp.value,
+                netoObj: elements.netoObjInp.value
+            };
+            localStorage.setItem('freelanceTaxState', JSON.stringify(state));
+            updateURLParams(state);
+        }
+
+        function updateURLParams(state) {
+            const url = new URL(window.location);
+            url.searchParams.set('pais', state.country.toLowerCase());
+            url.searchParams.set('bruto', state.ingreso);
+            window.history.replaceState({}, '', url);
+        }
+
+        function loadState() {
+            const params = new URLSearchParams(window.location.search);
+            const savedStr = localStorage.getItem('freelanceTaxState');
+            let state = savedStr ? JSON.parse(savedStr) : null;
+
+            if (params.has('pais')) {
+                const pCountry = params.get('pais').toUpperCase();
+                if (TAX_DATA[pCountry]) {
+                    if (!state) state = {};
+                    state.country = pCountry;
+                }
+            }
+            if (params.has('bruto')) {
+                if (!state) state = {};
+                state.ingreso = params.get('bruto');
+            }
+
+            if (state) {
+                if (state.country && TAX_DATA[state.country]) {
+                    currentCountry = state.country;
+                }
+                if (state.ingreso) {
+                    elements.ingresoBrutoInp.value = state.ingreso;
+                    elements.ingresoBrutoRange.value = state.ingreso;
+                    elements.ingresoLabel.textContent = formatCurr(state.ingreso, TAX_DATA[currentCountry].currency);
+                }
+                if (state.gasto) elements.gastoInp.value = state.gasto;
+                if (state.netoObj) {
+                    elements.netoObjInp.value = state.netoObj;
+                    elements.netoObjRange.value = state.netoObj;
+                    elements.netoObjLabel.textContent = formatCurr(state.netoObj, TAX_DATA[currentCountry].currency);
+                }
+            }
+            changeCountry(currentCountry); // Will trigger calc
+        }
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            setupListeners();
+            loadState();
+        });
+
+    </script>
+</body>
+
+</html>
